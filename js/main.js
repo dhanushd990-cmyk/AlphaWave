@@ -68,8 +68,8 @@ document.querySelectorAll('.service-card').forEach(card => {
     card.style.transition = 'transform 0.1s ease';
   });
 
-  // Touch tilt
-  card.addEventListener('touchmove', (e) => {
+ // Touch tilt — only on touch START (not move, so scroll stays free)
+  card.addEventListener('touchstart', (e) => {
     const touch = e.touches[0];
     const rect = card.getBoundingClientRect();
     const x = touch.clientX - rect.left;
@@ -79,8 +79,7 @@ document.querySelectorAll('.service-card').forEach(card => {
     const rotateX = ((y - cy) / cy) * -6;
     const rotateY = ((x - cx) / cx) *  6;
     card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    e.preventDefault();
-  }, { passive: false });
+  }, { passive: true });
 
   card.addEventListener('touchend', () => {
     card.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
